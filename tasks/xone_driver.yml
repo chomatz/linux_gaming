@@ -18,29 +18,11 @@
         - xone_repo is failed
         - "'Local modifications exist' not in xone_repo.msg"
 
-    - name: provide an error handler if the xone driver is already installed
-      block:
-
-        - name: install xone driver
-          ansible.builtin.command:
-            cmd: ./install.sh --release
-            chdir: "{{ xone_repository_local }}"
-          register: xone_install
-
-      rescue:
-
-        - name: uninstall existing xone driver
-          ansible.builtin.command:
-            cmd: ./uninstall.sh
-            chdir: "{{ xone_repository_local }}"
-          when:
-            - xone_install is failed
-            - "'already installed' in xone_install.stderr"
-
-        - name: reinstall xone driver
-          ansible.builtin.command:
-            cmd: ./install.sh --release
-            chdir: "{{ xone_repository_local }}"
+    - name: install xone driver
+      ansible.builtin.command:
+        cmd: ./install.sh
+        chdir: "{{ xone_repository_local }}"
+      register: xone_install
 
     - name: download firmware
       ansible.builtin.command:
